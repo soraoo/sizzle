@@ -1,5 +1,8 @@
 # 滋滋烤肠摊
 
+**在线游玩：** [soraoo.github.io/sizzle](https://soraoo.github.io/sizzle/)  
+**源码仓库：** [github.com/soraoo/sizzle](https://github.com/soraoo/sizzle)
+
 一款 2D 夜市烤肠摊模拟经营网页游戏：控三档炭火、接住客人的订单、把一根肠烤到金黄，再把一个小摊烤成夜市招牌。
 
 > v1.3：烤炉上未烤熟的生肠现在也可以直接上给客人：可能被当场退回，也可能被勉强收下；收下只按 40% 结账，两种结果都会影响满意度、每日星级与口碑进度。
@@ -10,10 +13,13 @@
 
 ## 立即开玩
 
-1. 双击打开 [index.html](index.html)。
-2. 建议使用桌面版近两年的 Chrome / Edge 浏览器；窗口至少 1280×720。
-3. 手机可以横屏游玩；竖屏会弹出“请横屏游玩”的提示。
-4. 不需要安装、联网或后端。
+1. 直接在线玩：[https://soraoo.github.io/sizzle/](https://soraoo.github.io/sizzle/)
+2. 或者双击本地文件打开 [index.html](index.html)。
+3. 建议使用桌面版近两年的 Chrome / Edge 浏览器；窗口至少 1280×720。
+4. 手机可以横屏游玩；竖屏会弹出“请横屏游玩”的提示。
+5. 不需要安装、联网或后端。
+
+在线版与本地版是同一份游戏；在线版的存档保存在当前浏览器的 `localStorage` 中，不会跨设备或跨浏览器同步。
 
 如果浏览器限制 `file://` 页面使用本地存档，可以在项目目录启动一个静态服务器：
 
@@ -148,6 +154,13 @@ python -m http.server 8000
 - 重置进度：标题页的“重新开一摊”，或结局页的“重新开始”；确认后会清空当前经营进度并回到第一站。
 - 游戏没有账号、云端存档、排行榜、内购或广告。
 
+## GitHub Pages 部署
+
+- 在线站点：<https://soraoo.github.io/sizzle/>
+- GitHub Pages 从 `gh-pages` 分支发布，内容与 `main` 保持一致。
+- `.github/workflows/sync-gh-pages.yml` 会在 `main` 有推送时自动把 `main` 同步到 `gh-pages`，随后 GitHub Pages 自动重新发布；也可以手动运行该 workflow。
+- 仓库首页直接使用 `main` 分支，无需手动维护两份页面。
+
 ## 项目结构
 
 ```
@@ -163,7 +176,8 @@ js/app.js               页面流程、存档、结日 / 续关逻辑
 js/views.js             各页面 HTML 模板
 js/ui.js                交互层：点击、拖拽、弹窗、飘字、引导
 js/main.js              启动与营业帧循环
-docs/                   已确认的策划案与预览截图
+.github/workflows/      main → gh-pages 自动同步
+docs/                   策划案、预览截图
 tests/                  规则与数值自动测试（仅在开发时需要 Node）
 ```
 
