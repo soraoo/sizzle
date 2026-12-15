@@ -543,7 +543,7 @@
     }
     const raw = rawButton();
     if (raw) {
-      return { key: 'pick', no: 1, coach: '拿一根生肠', guide: '点一下左边的生肠，再点一个空烤位；也可以直接拖上去。', target: raw, preferBelow: true };
+      return { key: 'pick', no: 1, coach: '拿一根生肠', guide: '点一下生肠盒里的生肠，再点一个空烤位；也可以直接拖上去。', target: raw, preferBelow: true };
     }
     return null;
   }
@@ -565,6 +565,22 @@
     const cw = coach.offsetWidth || 130;
     const ch = coach.offsetHeight || 30;
     const margin = 8;
+    // 竖屏下生肠盒横排，把“拿一根生肠”的气泡放在生肠右侧，不遮住下一栏标题。
+    const portraitLayout = window.matchMedia && window.matchMedia('(orientation: portrait) and (max-width: 900px)').matches;
+    if (portraitLayout && step.target.matches && step.target.matches('[data-raw-flavor]') && !step.target.nextElementSibling && rect.right + 10 + cw <= window.innerWidth - margin) {
+      const rx = Math.round(rect.right + 10);
+      const ry = Math.round(rect.top + rect.height / 2 - ch / 2);
+      if (svc.coachX !== rx || svc.coachY !== ry) {
+        svc.coachX = rx;
+        svc.coachY = ry;
+        coach.style.left = rx + 'px';
+        coach.style.top = ry + 'px';
+      }
+      if (coach.classList.contains('coach-above')) coach.classList.remove('coach-above');
+      if (coach.classList.contains('coach-below')) coach.classList.remove('coach-below');
+      if (!coach.classList.contains('coach-right')) coach.classList.add('coach-right');
+      return;
+    }
     let x = rect.left + rect.width / 2 - cw / 2;
     x = Math.max(margin, Math.min(window.innerWidth - cw - margin, x));
     let above = !step.preferBelow && rect.top >= ch + 16;
@@ -582,8 +598,8 @@
       coach.style.top = py + 'px';
     }
     const cls = above ? 'coach-above' : 'coach-below';
-    if (!coach.classList.contains(cls)) {
-      coach.classList.remove('coach-above', 'coach-below');
+    if (!coach.classList.contains(cls) || coach.classList.contains('coach-right')) {
+      coach.classList.remove('coach-above', 'coach-below', 'coach-right');
       coach.classList.add(cls);
     }
   }

@@ -369,7 +369,7 @@
     const info = sim.info;
     const showTutorial = !!sim.tutorialDay && !c.flags.serviceTipSeen;
     const normalGuideText = info.focus ? '今日重点：' + info.focus : '点选烤肠后再点目标，或直接拖拽。按 Esc 可以暂停。';
-    const guideText = showTutorial ? '点一下左边的生肠，再点一个空烤位；也可以直接拖上去。' : normalGuideText;
+    const guideText = showTutorial ? '点一下生肠盒里的生肠，再点一个空烤位；也可以直接拖上去。' : normalGuideText;
 
     const rawButtons = sim.unlocked.map((id) => {
       const m = C.meals.find((x) => x.id === id);
